@@ -102,7 +102,7 @@ wasm-apps/
     ├── main.cpp                 # ImGui demo app
     └── shell.html               # Emscripten HTML shell
 public/wasm/                     # Compiled WASM files (generated)
-scripts/prebuild.mjs             # INCLUDE_DEMO flag
+src/includePost.ts               # INCLUDE_DEMO
 .github/workflows/deploy.yml    # Auto-deploy to GitHub Pages
 ```
 

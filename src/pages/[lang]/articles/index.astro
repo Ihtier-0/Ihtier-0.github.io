@@ -1,5 +1,6 @@
 ---
 import { getCollection } from "astro:content";
+import { includePost } from "../../../includePost";
 import Base from "../../../layouts/Base.astro";
 import PostList from "../../../components/PostList.astro";
 import { t } from "../../../i18n";
@@ -10,7 +11,7 @@ export async function getStaticPaths() {
 }
 
 const lang = Astro.params.lang as Lang;
-const entries = await getCollection("articles", (e) => e.id.startsWith(lang + "/"));
+const entries = await getCollection("articles", (e) => includePost(e) && e.id.startsWith(lang + "/"));
 const posts = entries
   .map((e) => ({
     url: `/${lang}/articles/${e.id.split("/").slice(1).join("/").replace(/\.(md|mdx)$/, "")}`,

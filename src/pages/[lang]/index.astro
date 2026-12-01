@@ -1,5 +1,6 @@
 ---
 import { getCollection } from "astro:content";
+import { includePost } from "../../includePost";
 import Base from "../../layouts/Base.astro";
 import MixedFeed from "../../components/MixedFeed.astro";
 import type { Lang } from "../../i18n";
@@ -21,8 +22,8 @@ function toList(entries: any[], type: string) {
 }
 
 const [articles, etudes, portfolio] = await Promise.all([
-  getCollection("articles", (e) => e.id.startsWith(lang + "/")),
-  getCollection("etudes", (e) => e.id.startsWith(lang + "/")),
+  getCollection("articles", (e) => includePost(e) && e.id.startsWith(lang + "/")),
+  getCollection("etudes", (e) => includePost(e) && e.id.startsWith(lang + "/")),
   getCollection("portfolio", (e) => e.id.startsWith(lang + "/")),
 ]);
 
